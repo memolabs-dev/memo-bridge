@@ -332,7 +332,7 @@ test('mutants_decreased: fewer patches for an invariant than on base', () => {
 });
 
 test('mutants_decreased passes: a new patch for an existing invariant', () => {
-  passes(run({ 'tests/mutations/fence-second.patch': FENCE_PATCH.replace('# test: a zombie', '# test: a zombie') }));
+  passes(run({ 'tests/mutations/fence-second.patch': FENCE_PATCH }));
 });
 
 test('mutant_changed: a -/+ line, the target file, or the "# test:" pattern differs from base', () => {

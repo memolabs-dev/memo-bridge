@@ -430,7 +430,7 @@ test('runner push with the App and no push-gh: per-call askpass file with the to
   assert.ok(network.length >= 4, 'fetch, ls-remote, ls-remote, push');
   for (const call of network) {
     assert.equal(call.askpass, ASKPASS_PATH);
-    assert.match(call.cred, new RegExp(`^${join(stateDir, 'askpass').replace(/[.]/g, '\\.')}/tok-[0-9a-f]{32}$`));
+    assert.match(call.cred, new RegExp(`^${join(stateDir, 'askpass').replace(/[\\.]/g, '\\$&')}/tok-[0-9a-f]{32}$`));
     assert.equal(call.credSha, sha(token), 'the askpass file holds the App token during the call');
     assert.equal(call.creds, false);
     assert.equal(call.ghToken, false);

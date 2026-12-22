@@ -24,7 +24,7 @@ const SIZES = [6, 12];
 // The git project is registered as `demo` but its worker runtimes report the allowlisted origin memolabs-dev/drop
 // (the public ledger refuses any other repository), so its Issues are drop#101..112.
 const issueOf = i => `memolabs-dev/drop#${101 + i}`;
-const GITHUB_ISSUES = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [issueOf(i).replace('memolabs-dev/', 'memolabs-dev/'), {}]));
+const GITHUB_ISSUES = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [issueOf(i), {}]));
 const REFUSALS = new Set(['branch_exists', 'path_exists']);
 const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 // i-th spelling of p/q/r/s/t: each separator is a `/` or a `-`, all of them resolve to p-q-r-s-t.
