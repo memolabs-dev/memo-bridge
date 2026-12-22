@@ -52,7 +52,7 @@ const ANY_CLOSING_DIRECTIVE = new RegExp(String.raw`\b(?:close[sd]?|fix(?:e[sd])
 
 // The body already references the Issue with a GitHub closing keyword?
 function closesIssue(body, issue) {
-  const ref = `(?:${issue.repo.replace(/[.]/g, '\\.')})?#${issue.number}(?![0-9])`;
+  const ref = `(?:${issue.repo.replace(/[\\.]/g, '\\$&')})?#${issue.number}(?![0-9])`;
   return new RegExp(`\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s*:?\\s+${ref}`, 'i').test(body);
 }
 

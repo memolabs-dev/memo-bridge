@@ -61,7 +61,7 @@ export async function fakeGitHub(t, issues = {}) {
         if (!commit.message.startsWith('MEMO_STAR_LEASE_V1\n')) continue;
         const record = JSON.parse(commit.message.slice('MEMO_STAR_LEASE_V1\n'.length));
         record.expires_at = '2000-01-01T00:00:00+00:00';
-        commit.message = 'MEMO_STAR_LEASE_V1\n' + JSON.stringify(record, Object.keys(record).sort()).replace(/":/g, '":').replace(/,"/g, ',"');
+        commit.message = 'MEMO_STAR_LEASE_V1\n' + JSON.stringify(record, Object.keys(record).sort());
       }
       await writeFile(file, JSON.stringify(state));
     },

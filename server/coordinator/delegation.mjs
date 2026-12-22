@@ -62,7 +62,7 @@ export function scopePath(value) {
     if (!host && isGitName(part)) return null;
     parts.push(part);
   }
-  if (host) return { kind: 'host', path: `${raw.startsWith('~') ? '~' : ''}/${parts.join('/')}`.replace(/^~\/$/, '~/') };
+  if (host) return { kind: 'host', path: `${raw.startsWith('~') ? '~' : ''}/${parts.join('/')}` };
   return parts.length ? { kind: 'worktree', path: parts.join('/') } : null;
 }
 

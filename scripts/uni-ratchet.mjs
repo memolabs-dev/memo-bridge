@@ -92,7 +92,7 @@ function jobRanges(text, job) {
   const lines = text.split('\n');
   const ranges = [];
   for (let i = 0; i < lines.length; i++) {
-    if (!new RegExp(`^  ${job.replace(/[-.]/g, '\\$&')}:\\s*(#.*)?$`).test(lines[i])) continue;
+    if (!new RegExp(`^  ${job.replace(/[\\.-]/g, '\\$&')}:\\s*(#.*)?$`).test(lines[i])) continue;
     let j = i + 1;
     while (j < lines.length && !/^ {0,2}[^\s#]/.test(lines[j])) j++;
     let end = j;

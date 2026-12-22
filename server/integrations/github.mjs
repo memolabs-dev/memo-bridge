@@ -383,7 +383,7 @@ export function createGitHub({ gh = runGh, git = runGit, catalogOptions = {}, re
         const body = String(p.body ?? '').slice(0, LIMITS.body);
         const head = typeof p.head?.ref === 'string' ? p.head.ref : null;
         for (const n of numbers) {
-          const closes = new RegExp(`\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s*:?\\s+(?:${repo.full.replace(/[.]/g, '\\.')})?#${n}(?![0-9])`, 'i');
+          const closes = new RegExp(`\\b(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\\s*:?\\s+(?:${repo.full.replace(/[\\.]/g, '\\$&')})?#${n}(?![0-9])`, 'i');
           if (!closes.test(body) && !(head && branches.get(n)?.includes(head))) continue;
           const list = linked.get(n) ?? [];
           if (list.length < 3) list.push({ number: p.number, state: p.merged_at ? 'merged' : cleanText(p.state, 20), url: cleanText(p.html_url, 300) });
